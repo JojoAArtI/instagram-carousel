@@ -58,7 +58,7 @@ Copy any of these and change the words:
 | One like a post you saw | `I like this post, make one like it for my app: [link or screenshots]` |
 | A list people save | `Make a carousel of 6 free design tools, with the catch for each` |
 | Your colours | `Same thing, but in our brand colours. The logo is in /assets` |
-| A week of posts | `Give me 3 carousel ideas for my bakery, then make the best one` |
+| Ideas first | `Give me 3 carousel ideas for my bakery, then make the best one` |
 
 In Claude Code you can also type `/instagram-carousel` and your topic.
 
