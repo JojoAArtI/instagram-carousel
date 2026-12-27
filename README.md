@@ -5,7 +5,7 @@
 <h3 align="center">Say what it's about. Get finished Instagram slides, ready to upload.</h3>
 
 <p align="center">
-  Made by <a href="https://joelfrancis.me"><b>Joel Inian</b></a>
+  Made by <a href="https://joelfrancis.me"><b>Joel Francis</b></a>
 </p>
 
 <p align="center">
@@ -124,7 +124,7 @@ Open an [issue](https://github.com/JojoAArtI/instagram-carousel/issues) with the
 
 ## Licence and credits
 
-[MIT](LICENSE), made by [Joel Inian](https://github.com/JojoAArtI). I also make [FounderHello](https://founderhello.in), which helps you email startup founders for internships and jobs.
+[MIT](LICENSE), made by [Joel Francis](https://github.com/JojoAArtI). I also make [FounderHello](https://founderhello.in), which helps you email startup founders for internships and jobs.
 
 - **Fonts:** Goudy Bookletter 1911, DM Sans, Bricolage Grotesque, Pixelify Sans, JetBrains Mono, Caveat Brush and Patrick Hand, all under the SIL Open Font License. Each licence is in [`template/fonts`](skills/instagram-carousel/template/fonts).
 - **Paintings:** public domain, from the National Gallery of Art, Washington. They are listed in [`CREDITS.md`](skills/instagram-carousel/template/photos/CREDITS.md).
