@@ -1,0 +1,89 @@
+/* Instagram carousel slides, 1080 x 1350. This file alone is the "gallery" look. A deck can link one file from looks/ after it. */
+@font-face{font-family:Goudy;src:url(fonts/goudy-bookletter-1911.woff2)}
+@font-face{font-family:"DM Sans";font-weight:100 1000;src:url(fonts/dm-sans.woff2)}
+@font-face{font-family:"DM Sans";font-weight:100 1000;src:url(fonts/dm-sans-ext.woff2);unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;src:url(fonts/jetbrains-mono.woff2)}
+:root{
+  --display:Goudy,serif;            /* big words */
+  --text:"DM Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",monospace;
+  --pop:#f8f0a4;                    /* the one bright colour */
+  --stamp:#d9502c;                  /* number stamps and small labels */
+  --dark:#14110d;                   /* behind the cover words */
+  --paper:#fbf8f1; --ink:#1b1a16; --white:#fffdf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{width:1080px;background:#000;color:var(--white);font-family:var(--text);-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;padding:92px 84px 0;background:var(--dark)}
+.slide>*{position:relative;z-index:2}
+.slide>.photo{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.74) saturate(1.1)}
+/* Dark behind the words, clear below them. carousel.js sets --end to where the words stop. */
+.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0c0b08b8 0,#0c0b08a6 calc(var(--end,1100px) - 40px),#0c0b0826 min(calc(var(--end,1100px) + 170px),1290px),#0c0b0890 1350px)}
+
+h1,h2{font-family:var(--display);font-weight:400;letter-spacing:-.03em}
+h2{font-size:112px;line-height:.98;text-wrap:balance}
+p,li{font-size:49px;line-height:1.28;letter-spacing:-.02em;font-weight:500;text-wrap:pretty}
+.pop{color:var(--pop)}
+.stack{display:flex;flex-direction:column;gap:34px;margin-top:44px}
+.fine{font-size:34px;opacity:.85}
+.brand{position:absolute!important;left:84px;bottom:58px;display:flex;align-items:center;gap:12px;font:400 38px/1 var(--display);letter-spacing:-.02em}
+.brand img,.brand svg{height:32px;width:auto}
+.swipe{position:absolute!important;right:84px;bottom:56px;font-size:34px;font-weight:600}
+
+/* Cover: words on top, photo from --photo-top down */
+.cover>.photo{inset:auto;top:var(--photo-top,420px);left:var(--photo-left,0px);width:var(--photo-width,1080px);max-width:none;height:auto;min-height:calc(1350px - var(--photo-top,420px));filter:saturate(1.08)}
+.cover::before{background:linear-gradient(var(--dark) 0,var(--dark) calc(var(--photo-top,420px) + 3px),color-mix(in srgb,var(--dark) 60%,#0000) calc(var(--photo-top,420px) + 90px),#0000 calc(var(--photo-top,420px) + 200px),#0000 930px,color-mix(in srgb,var(--dark) 85%,#0000) 1130px,color-mix(in srgb,var(--dark) 95%,#0000) 1350px)}
+.cover h1 span{display:block}
+.before{font-size:88px;line-height:1;letter-spacing:-.025em}
+.hero{width:max-content;white-space:nowrap;font-size:300px;line-height:.86;letter-spacing:-.045em;color:var(--pop);margin:6px 0 22px}
+.after{font:700 80px/1 var(--text);letter-spacing:-.035em}
+.foot{position:absolute!important;left:84px;right:84px;bottom:140px;font-size:58px;line-height:1.1;font-weight:700;letter-spacing:-.035em;text-shadow:0 2px 24px #000a}
+.label{position:absolute!important;font-size:34px;font-weight:650;line-height:1.15;background:var(--paper);color:var(--ink);padding:14px 22px;transform:rotate(-4deg);box-shadow:0 14px 30px #0007}
+
+/* Number on a postage stamp */
+.stamp{display:grid;place-items:center;width:150px;height:175px;background:var(--stamp);font:750 92px/1 var(--text);transform:rotate(-7deg);margin:0 0 34px -10px;
+  mask:linear-gradient(#000 0 0) 50% 50%/calc(100% - 18px) calc(100% - 18px) no-repeat,radial-gradient(circle,#0000 7.5px,#000 8.5px) -12.5px -12.5px/25px 25px}
+.stamp::before{content:"";position:absolute;inset:20px;border:3px solid #fffdf6b0}
+
+/* Lists: plain dots, or .no and .yes for bad and good examples */
+ul{list-style:none;display:flex;flex-direction:column;gap:24px}
+li{padding-left:58px;position:relative;text-wrap:balance}
+li::before{content:"";position:absolute;left:4px;top:19px;width:26px;height:26px;background:var(--pop);border-radius:50%}
+li.no{opacity:.72}
+li:is(.no,.yes)::before{background:none;top:-2px;width:auto;height:auto;font-size:46px;font-weight:800}
+li.no::before{content:"✕";color:#ff8a68}
+li.yes::before{content:"✓";color:var(--pop)}
+dl{display:flex;flex-direction:column;gap:26px}
+dt{font-size:33px;font-weight:600;opacity:.75}
+dd{font-size:50px;line-height:1.16;font-weight:650;letter-spacing:-.03em;text-wrap:balance}
+
+/* Strip of paper for the line people should not miss */
+.note{align-self:flex-start;max-width:100%;background:var(--paper);color:var(--ink);padding:26px 34px 28px;font-size:44px;line-height:1.24;font-weight:600;letter-spacing:-.025em;text-wrap:balance;transform:rotate(-1.2deg);box-shadow:0 18px 40px #0007}
+.note small{display:block;font-size:32px;font-weight:700;color:color-mix(in srgb,var(--stamp) 85%,#000);letter-spacing:-.01em;margin-bottom:6px}
+
+/* One company, tool, book or place per slide */
+.top{display:flex;align-items:center;gap:32px;font-size:42px;line-height:1.15;font-weight:600;letter-spacing:-.025em}
+.top img{width:164px;height:164px;object-fit:cover;border-radius:36px;background:#fff;transform:rotate(-6deg);box-shadow:0 16px 40px #0008}
+.name{display:block;width:max-content;white-space:nowrap;font:400 196px/.95 var(--display);letter-spacing:-.045em;color:var(--pop);margin:26px 0 30px}
+.big{width:max-content;white-space:nowrap;font-size:88px;line-height:1.05;font-weight:750;letter-spacing:-.045em}
+
+/* Email or message shown on paper */
+.mail{background:var(--paper);color:var(--ink);font-size:39px;padding:44px 48px 48px;margin-top:36px;transform:rotate(-.8deg);box-shadow:0 26px 70px #000a}
+.mail p{font-size:1em;line-height:1.34;font-weight:450;letter-spacing:-.015em;margin-top:22px}
+.mail .subject{font-weight:750;margin:0;padding-bottom:22px;border-bottom:2px solid #1b1a1622}
+mark{background:#f5e56b;color:inherit;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark sup{font-size:30px;font-weight:800;color:color-mix(in srgb,var(--stamp) 85%,#000);margin-left:5px;line-height:0}
+
+/* Something said: a text message, a prompt, a quote */
+.bubble{align-self:flex-start;max-width:860px;background:var(--paper);color:var(--ink);padding:40px 48px 44px;border-radius:52px 52px 52px 10px;font-size:56px;line-height:1.2;font-weight:600;letter-spacing:-.03em;text-wrap:balance;box-shadow:0 18px 40px #0006}
+
+/* A command or a few lines of code */
+.code{align-self:stretch;background:#0b0c0e;color:#e9f0ea;padding:38px 44px 42px;border-radius:22px;font:600 46px/1.4 var(--mono);letter-spacing:-.03em;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 18px 40px #0007}
+
+/* Last slide */
+.end h2{margin-top:120px;font-size:124px}
+.url{width:max-content;white-space:nowrap;font:400 150px/1 var(--display);letter-spacing:-.045em;color:var(--pop)}
+
+/* ?sheet shows every slide at once */
+body.sheet{width:max-content;display:grid;grid-template-columns:repeat(4,1080px);gap:24px;background:#fff;zoom:.4}

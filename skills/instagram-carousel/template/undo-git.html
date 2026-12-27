@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Undo it in Git</title>
+<link rel="stylesheet" href="carousel.css">
+<link rel="stylesheet" href="looks/desktop.css">
+
+<!-- Shown at the bottom of every slide. Replace with your own logo or name. -->
+<template id="brand">Joel Inian</template>
+
+<section class="slide cover">
+  <h1><span class="before">Messed up?</span><span class="hero">Undo it</span><span class="after">in Git</span></h1>
+  <div class="note" style="margin-top:56px"><small>git.exe</small>You just committed to main. On a Friday.<span class="buttons"><b>Undo</b><b>Cry</b></span></div>
+  <p class="foot">5 mistakes. 5 commands.</p>
+</section>
+
+<section class="slide">
+  <div class="stamp">1</div>
+  <h2>Typo in the message</h2>
+  <div class="stack">
+  <div class="code" data-title="Terminal">git commit --amend<br>  -m "what I meant"</div>
+  <p>Rewrites the message of your last commit.</p>
+  <div class="note"><small>Careful</small>Only before you push.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="stamp">2</div>
+  <h2>Committed too soon</h2>
+  <div class="stack">
+  <div class="code" data-title="Terminal">git reset --soft HEAD~1</div>
+  <p>The commit goes away. Your changes stay, ready to commit again.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="stamp">3</div>
+  <h2>Wrecked a file</h2>
+  <div class="stack">
+  <div class="code" data-title="Terminal">git restore app.js</div>
+  <p>Puts the file back to how it was.</p>
+  <div class="note"><small>Careful</small>Your unsaved work in that file is gone for good.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="stamp">4</div>
+  <h2>Already pushed it</h2>
+  <div class="stack">
+  <div class="code" data-title="Terminal">git revert a1b2c3d</div>
+  <p>Adds a new commit that undoes the old one. Safe on a branch other people use.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="stamp">5</div>
+  <h2>Lost a commit</h2>
+  <div class="stack">
+  <div class="code" data-title="Terminal">git reflog<br>git branch rescue a1b2c3d</div>
+  <p>Git remembers where you have been. Find the commit, then give it a branch.</p>
+  </div>
+</section>
+
+<section class="slide end">
+  <h2>Save this for 2am</h2>
+  <div class="stack">
+  <div class="note"><small>save.exe</small>You will need one of these on a bad night. Save it?<span class="buttons"><b>Save</b><b>Suffer</b></span></div>
+  <p class="pop">Which one got you last?</p>
+  </div>
+</section>
+
+<script src="carousel.js"></script>
+</html>

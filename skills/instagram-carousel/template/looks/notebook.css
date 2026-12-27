@@ -1,0 +1,32 @@
+/* Notebook: ruled paper, marker and tape. Good for advice, feelings, study notes and lists. */
+@font-face{font-family:"Caveat Brush";src:url(../fonts/caveat-brush.woff2)}
+@font-face{font-family:"Patrick Hand";src:url(../fonts/patrick-hand.woff2)}
+:root{--display:"Caveat Brush",cursive;--text:"Patrick Hand",cursive;--pop:#e23a2b;--stamp:#e23a2b;--ink:#20304f;--line:66px}
+.slide{background:#fdfaf1 linear-gradient(#0000 calc(100% - 3px),#9fc3e6a6 0) 0 24px/100% var(--line);color:var(--ink);padding:88px 76px 0 150px}
+.slide::before,.cover::before{inset:0 auto 0 112px;width:4px;background:#f0a3a3}
+/* photos are taped-in snapshots */
+.slide>.photo,.cover>.photo{inset:auto 90px 130px auto;width:460px;height:500px;min-height:0;object-fit:cover;filter:none;border:20px solid #fff;border-bottom-width:76px;transform:rotate(4deg);box-shadow:0 16px 34px #20304f45}
+h1,h2{letter-spacing:-.02em}
+h2{font-size:150px;line-height:.9}
+p,li,dd{font-size:66px;line-height:1.1;font-weight:400;letter-spacing:-.005em}
+dt{font-size:44px} .fine{font-size:44px}
+li::before{top:20px} li.no{opacity:1;text-decoration:line-through 5px #e23a2bcc} li:is(.no,.yes)::before{font-family:"DM Sans"} li.no::before{color:var(--stamp)} li.yes::before{color:#1c8a4d}
+/* the line to remember is highlighted, not coloured */
+p.pop{color:var(--ink);align-self:flex-start;background:linear-gradient(#0000 14%,#ffe75c 14% 90%,#0000 90%) 0 0/100% 1.1em;margin:0 -16px;padding:0 16px}
+.before,.after{font:400 104px/1 var(--display);letter-spacing:-.02em}
+.hero{font-size:360px;line-height:.84;letter-spacing:-.03em;margin:4px 0 18px -10px;transform:rotate(-3deg);transform-origin:left}
+.foot{left:150px;right:76px;font:400 72px/1 var(--display);letter-spacing:-.01em;text-shadow:none}
+/* number ringed by hand */
+.stamp{mask:none;background:none;color:var(--stamp);width:150px;height:140px;border:9px solid var(--stamp);border-radius:58% 42% 52% 48%/46% 58% 42% 54%;font:400 104px/1 var(--display);transform:rotate(-8deg);margin:0 0 26px -14px}
+.stamp::before{content:none}
+.bubble{font-size:84px;line-height:1.06;font-weight:400;letter-spacing:-.01em;background:#2f7cf6;color:#fff;border-radius:60px 60px 14px 60px;align-self:flex-end;box-shadow:0 14px 28px #20304f3a}
+/* a message you received */
+.bubble.in{align-self:flex-start;background:#e4e6ea;color:var(--ink);border-radius:60px 60px 60px 14px}
+.note{background:#ffec8a;padding:56px 44px 44px;font-size:64px;line-height:1.06;font-weight:400;letter-spacing:0;transform:rotate(2deg);box-shadow:0 16px 30px #20304f38;position:relative}
+.note::before{content:"";position:absolute;left:50%;top:-24px;width:200px;height:52px;margin-left:-100px;background:#ffffffa8;box-shadow:0 2px 6px #20304f2e;transform:rotate(-3deg)}
+.note small{font:400 48px/1 var(--display);letter-spacing:0}
+.mail{font-size:46px;box-shadow:0 18px 36px #20304f33} .mail p{font-weight:400}
+.code{border-radius:14px;box-shadow:0 16px 30px #20304f38}
+.big{font-weight:400;font-size:110px;letter-spacing:-.02em} .top{font-weight:400;font-size:54px}
+.name,.url{letter-spacing:-.03em} .end h2{margin-top:60px;font-size:170px}
+.brand{left:150px;font:400 46px/1 var(--display);letter-spacing:0} .swipe{font:400 50px/1 var(--display)}

@@ -1,0 +1,19 @@
+{
+  "name": "instagram-carousel",
+  "version": "1.0.0",
+  "description": "Ask for an Instagram carousel and get finished slides: facts checked, copy written, four looks, exported as images ready to upload.",
+  "author": {
+    "name": "Joel Inian",
+    "url": "https://joelfrancis.me"
+  },
+  "homepage": "https://github.com/JojoAArtI/instagram-carousel",
+  "repository": "https://github.com/JojoAArtI/instagram-carousel",
+  "license": "MIT",
+  "keywords": [
+    "instagram",
+    "carousel",
+    "social-media",
+    "design",
+    "content"
+  ]
+}

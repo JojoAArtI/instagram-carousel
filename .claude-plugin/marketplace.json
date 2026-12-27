@@ -1,0 +1,18 @@
+{
+  "name": "joel",
+  "owner": {
+    "name": "Joel Inian",
+    "url": "https://joelfrancis.me"
+  },
+  "metadata": {
+    "description": "Skills by Joel Inian"
+  },
+  "plugins": [
+    {
+      "name": "instagram-carousel",
+      "source": "./",
+      "description": "Ask for an Instagram carousel and get finished slides: facts checked, copy written, four looks, exported as images ready to upload.",
+      "category": "design"
+    }
+  ]
+}
