@@ -22,7 +22,11 @@
   slides.forEach((slide, i) => {
     const box = slide.getBoundingClientRect(), brandTop = slide.querySelector('.brand').getBoundingClientRect().top
     const content = [...slide.children].filter(el => !el.matches('.photo, .brand, .swipe'))
-    if (content.length) slide.style.setProperty('--end', Math.max(...content.map(el => el.getBoundingClientRect().bottom)) - box.top + 'px')
+    const end = Math.max(0, ...content.map(el => el.getBoundingClientRect().bottom - box.top))
+    slide.style.setProperty('--end', end + 'px')
+    // A photo fills the space below the words, and so does the shape in the poster look.
+    if (end < 800 && !slide.querySelector('.photo') && !getComputedStyle(slide).getPropertyValue('--shape'))
+      problems.push(`slide ${i + 1} looks empty below the words. Add an example, a note, a bubble or a photo.`)
     for (const el of slide.querySelectorAll('h1, h1 span, h2, p, li, dt, dd, .note, .mail, .bubble, .code, .name, .url, .foot, .label, .top')) {
       const r = el.getBoundingClientRect(), text = el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)
       if (r.bottom > brandTop - 14) problems.push(`slide ${i + 1}: "${text}" runs into the brand line. Cut words.`)

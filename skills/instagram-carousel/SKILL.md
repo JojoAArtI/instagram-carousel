@@ -66,7 +66,7 @@ Pick the look that suits the subject. Each has an example deck.
 | desktop | Code, tools, apps. An old computer with windows | `undo-git.html` |
 | notebook | Advice, feelings, study notes. Ruled paper, marker, chat bubbles | `say-no.html` |
 
-Copy everything in this skill's `template/` folder into a new folder in the user's project. Keep the example nearest your idea, rename it to suit the post and rewrite its slides. Remove the other examples and the photos you do not use. Several decks can share one folder.
+Copy everything in this skill's `template/` folder into a new folder in the user's project. Copy it, rather than linking to the skill's folder, so the deck still works when it is moved or shared. Keep the example nearest your idea, rename it to suit the post and rewrite its slides. Remove the other examples and the photos you do not use. Several decks can share one folder.
 
 Read the example before you write, because it shows the blocks in use. Then replace what belongs to it: the name or logo inside `<template id="brand">`, and the last slide.
 
@@ -74,6 +74,7 @@ To match a brand, change the colour variables at the top of the look's file in `
 
 A few things to know:
 
+- **notebook** and **desktop** have plain backgrounds, so a heading and one line leave the slide half empty. Give every slide something to look at: a bubble, a note, some code, a list or a photo.
 - **notebook** shows a photo as a small taped-in snapshot at the bottom right. Keep the words on that slide above it.
 - **poster** prints a photo in the slide's colour, so pick one with strong light and dark.
 - **desktop** has a pixel font whose capital B looks like a G. Word headings to avoid it. Window titles come from `data-title`, or from `<small>` in a note.
@@ -130,7 +131,7 @@ python <this skill>/scripts/render.py path/to/deck.html
 
 Use `python3` if there is no `python`.
 
-This writes `1.png`, `2.png` and so on, plus `overview.png`, into a folder named after the deck. It lists text that runs off the slide, text too small for a phone, and missing pictures or fonts. Shorten the words before you shrink the type.
+This writes `1.png`, `2.png` and so on, plus `overview.png`, into a folder named after the deck. It lists text that runs off the slide, text too small for a phone, slides that look empty, and missing pictures or fonts. Shorten the words before you shrink the type. Fill an empty slide with something useful, such as an example or the catch, not padding.
 
 The script cannot judge looks, so open `overview.png`, then the cover at full size, and check:
 
